@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head><title>Heartbeat Simulator</title></head>
+<body>
+<h3>Simulating device heartbeats every 10 seconds...</h3>
+<div id="log" style="font-family: monospace; font-size: 13px;"></div>
+<script>
+const API_KEY = "sps2026parking"; // oyage real key eka danna
+const devices = [
+  "Entrance Gate Sensor",
+  "Exit Gate Sensor",
+  "Slot Sensor Array (1-20)",
+  "Entrance Barrier Motor",
+  "Exit Barrier Motor"
+];
+
+function pingAll() {
+  devices.forEach(device => {
+    fetch(`api/heartbeat.php?key=${API_KEY}&device=${encodeURIComponent(device)}&status=Active`)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('log').innerHTML += `${new Date().toLocaleTimeString()} — ${device}: ${data.success ? 'OK' : 'FAIL'}<br>`;
+      })
+      .catch(err => {
+        document.getElementById('log').innerHTML += `${new Date().toLocaleTimeString()} — ${device}: ERROR<br>`;
+      });
+  });
+}
+
+pingAll();
+setInterval(pingAll, 10000);
+</script>
+</body>
+</html>

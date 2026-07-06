@@ -1,0 +1,26 @@
+@media (max-width: 1199px) { .sps-hero { padding: 56px 0 48px; } }
+
+@media (max-width: 991px) {
+  .sps-nav-links { padding: 16px 0 8px; gap: 2px; }
+  .sps-nav-links .nav-link { padding: 10px 8px !important; }
+  .sps-btn-nav { width: 100%; justify-content: center; margin-top: 10px; }
+  .sps-hero-visual { margin-top: 40px; }
+  .sps-hero { text-align: left; }
+  .sps-hero p.lead-text { max-width: 100%; }
+}
+
+@media (max-width: 767px) {
+  .sps-hero h1 { font-size: 2.1rem; }
+  .sps-hero-ctas { flex-direction: column; align-items: stretch; }
+  .sps-hero-ctas .btn-sps-primary,
+  .sps-hero-ctas .btn-sps-secondary { justify-content: center; }
+  .sps-stats-strip .sps-strip-item { justify-content: flex-start; margin-bottom: 18px; }
+  .sps-why-card { padding: 26px; }
+}
+
+@media (max-width: 575px) {
+  .container-fluid.px-4 { padding-left: 16px !important; padding-right: 16px !important; }
+  .sps-brand-sub { display: none; }
+  .sps-logo-box { width: 38px; height: 38px; font-size: 18px; }
+  .sps-stat-float { padding: 12px; }
+}

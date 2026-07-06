@@ -1,0 +1,62 @@
+.sps-booking-hero {
+  padding: 50px 0 20px;
+  background: radial-gradient(700px 400px at 85% -10%, rgba(59, 107, 240, 0.10), transparent 60%),
+              linear-gradient(180deg, #EEF3FF 0%, var(--bg-app) 60%);
+}
+
+.sps-booking-card {
+  background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+  padding: 32px;
+}
+
+.sps-form-row { margin-bottom: 18px; }
+.sps-form-label { display: block; font-weight: 600; font-size: 0.88rem; color: var(--ink-900); margin-bottom: 6px; }
+.sps-form-input {
+  width: 100%; border: 1px solid rgba(11,31,69,0.14); border-radius: 10px;
+  padding: 11px 14px; font-size: 0.92rem; color: var(--ink-900); background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.sps-form-input:focus {
+  outline: none; border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(59,107,240,0.15);
+}
+.sps-form-input.is-invalid { border-color: #E23434; }
+
+/* Slot picker grid */
+.sps-slot-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 4px; }
+.sps-slot-pick {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1.6 / 1; border-radius: 9px; font-weight: 700; font-size: 0.88rem;
+  cursor: pointer; user-select: none; border: 2px solid transparent; transition: all 0.15s ease;
+}
+.sps-slot-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.sps-slot-pick.available { background: var(--green-100); color: var(--green-500); }
+.sps-slot-pick.available:hover { border-color: var(--green-500); }
+.sps-slot-pick.available.selected { background: var(--green-500); color: #fff; border-color: var(--green-500); }
+.sps-slot-pick.taken { background: #F1F3F8; color: var(--ink-300); cursor: not-allowed; text-decoration: line-through; }
+
+.sps-slot-picker-legend { display: flex; gap: 18px; font-size: 0.8rem; color: var(--ink-500); font-weight: 600; margin-top: 10px; }
+.sps-slot-picker-legend .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+.sps-slot-picker-legend .dot.available { background: var(--green-500); }
+.sps-slot-picker-legend .dot.taken { background: var(--ink-300); }
+
+.sps-booking-submit { width: 100%; justify-content: center; margin-top: 8px; }
+
+/* Errors */
+.sps-booking-errors {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: #FDEEEE; color: #C0272D; border-radius: var(--radius-sm);
+  padding: 14px 16px; margin-bottom: 20px; font-size: 0.86rem; font-weight: 500;
+}
+.sps-booking-errors i { font-size: 1.1rem; margin-top: 1px; }
+
+/* Success state */
+.sps-booking-success { text-align: center; padding: 30px 10px; }
+.sps-booking-success-icon { font-size: 3.2rem; color: var(--green-500); margin-bottom: 16px; }
+.sps-booking-success h4 { margin-bottom: 10px; }
+.sps-booking-success p { color: var(--ink-500); margin-bottom: 24px; }
+
+@media (max-width: 480px) {
+  .sps-slot-picker { grid-template-columns: repeat(4, 1fr); }
+}
+.sps-form-hint { font-size: 0.75rem; color: var(--ink-300); margin-top: 4px; display: block; }
